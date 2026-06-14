@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventario de Ropa | Control de Stock</title>
+  <meta name="description" content="Clasifica prendas por talla y color y detecta qué necesita reposición." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">👕</div>
+      <div>
+        <h1>Inventario de Ropa</h1>
+        <p>Clasificación por talla y color · Control de stock</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section id="restock" class="card alert hidden">
+      <h2>⚠️ Necesita reposición</h2>
+      <p class="muted">Prendas con menos de 3 unidades en stock.</p>
+      <ul id="restock-list" class="restock-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Añadir prenda</h2>
+      <p class="muted">Registra una nueva prenda en el inventario.</p>
+      <form id="item-form" class="form-grid">
+        <div class="field col-2">
+          <label for="name">Nombre</label>
+          <input id="name" type="text" placeholder="Ej. Camiseta básica" required />
+        </div>
+        <div class="field">
+          <label for="size">Talla</label>
+          <select id="size" required>
+            <option value="XS">XS</option>
+            <option value="S">S</option>
+            <option value="M" selected>M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="color">Color</label>
+          <input id="color" type="text" placeholder="Ej. Negro" required />
+        </div>
+        <div class="field">
+          <label for="quantity">Cantidad</label>
+          <input id="quantity" type="number" min="0" step="1" value="1" required />
+        </div>
+        <div class="full">
+          <button type="submit" class="btn btn-primary">Añadir prenda</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>Inventario</h2>
+          <p class="muted">Las prendas con stock bajo se resaltan en rojo.</p>
+        </div>
+        <div class="filters">
+          <div class="field">
+            <label for="filter-size">Talla</label>
+            <select id="filter-size">
+              <option value="all">Todas</option>
+              <option value="XS">XS</option>
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-color">Color</label>
+            <select id="filter-color">
+              <option value="all">Todos</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="empty" class="empty hidden">No hay prendas que coincidan con los filtros.</div>
+
+      <div id="table-wrap" class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Prenda</th>
+              <th>Talla</th>
+              <th>Color</th>
+              <th class="right">Cantidad</th>
+              <th>Estado</th>
+              <th class="right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="items-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="cards" class="cards"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
